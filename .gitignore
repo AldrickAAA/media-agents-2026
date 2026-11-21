@@ -1,0 +1,29 @@
+# Entornos Python y caches
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# Secretos y credenciales: nunca se suben
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+
+# macOS
+.DS_Store
+
+# Ejecuciones locales, salidas pesadas y pesos
+runs/
+outputs/
+*.pkl
+*.bin
+
+# Guías privadas de tareas (nunca se suben)
+GUIA_TAREA*.md
+**/GUIA_TAREA*.md
+
+# Nota: si guardas artefactos concretos de entrega dentro de outputs/ o runs/
+# (por ejemplo `02-media-agent/fixture_keyframe.png` o el vídeo final de HW2),
+# colócalos en la carpeta del módulo fuera de `outputs/`/`runs/` o usa `git add -f`.
