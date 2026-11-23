@@ -1,0 +1,520 @@
+[00:00] Welcome to our course on production AI
+[00:02] agents for media generation. We are
+[00:04] going to cover media generation and we
+[00:07] are going to use AI agents for
+[00:08] orchestrating that.
+[00:10] If you're coming from YouTube, you saw
+[00:12] this video in recommendations. There's a
+[00:14] link to the course in the description,
+[00:16] so check it out. If you're interested in
+[00:17] what I say here, you're welcome to join
+[00:20] the course.
+[00:20] And in this video, what I want
+[00:22] to do is I want to talk about the
+[00:26] running example we are going to use in
+[00:27] the course, and I want to use this
+[00:29] running example to illustrate the
+[00:32] current landscape of generative AI, what
+[00:36] we can actually do
+[00:37] and what kind of models are
+[00:39] there and what kind of things we can
+[00:41] perform
+[00:43] using generative AI, what kind of media
+[00:45] we can generate. So the example that we
+[00:48] prepared for this course, the running
+[00:50] example is that we are running a toy
+[00:52] store.
+[00:54] And soon it's the holiday season, so we
+[00:56] want to send a personalized holiday card
+[00:58] to every child that we have in our
+[01:00] mailing list.
+[01:01] And
+[01:03] for this particular case, we have Emma.
+[01:06] So Emma is our running example. So Emma
+[01:09] is a seven-year-old
+[01:11] who wants to have a telescope, right? So
+[01:15] and what we want to do is we want to
+[01:17] generate a card for Emma. So this is
+[01:19] Emma. Then we want to turn the card into
+[01:22] a video
+[01:24] with Emma holding the telescope, of
+[01:25] course. And then we also want to
+[01:28] generate a greeting. So this is the
+[01:31] greeting we want to generate.
+[01:33] >> Happy holidays, Emma. We heard you
+[01:35] wished for a telescope. May all your
+[01:38] nights be full of stars.
+[01:40] >> And we want to add this melody, this
+[01:44] jingle.
+[01:46] [music]
+[01:51] [bell]
+[01:52] In our mailing list, we have
+[01:54] 200 kids. So each kid has the age and
+[01:59] each has
+[02:01] like the wish, right?
+[02:03] And what we want to do is we want to use
+[02:05] this list to generate these greetings,
+[02:09] these personalized greetings.
+[02:11] But we also want to be a little bit more
+[02:12] ambitious and have this
+[02:14] hypothetical scenario when us we are
+[02:18] helping Santa to generate this for all
+[02:20] the kids in the world.
+[02:21] And for that, of course, we need to
+[02:24] generate billions of
+[02:27] of greetings, right? So how can we scale
+[02:29] this? How can we take this example and
+[02:32] imagine like we don't have a lot of
+[02:33] time. Christmas is soon, right? So how
+[02:37] can we
+[02:38] how our pipeline can look like in order
+[02:41] to generate this at at a scale, right?
+[02:44] So and this is what we are going to use
+[02:46] to illustrate all the concepts we are
+[02:48] going to cover in the course. There are
+[02:49] four modules. You can check what exactly
+[02:52] we are going to cover. But now I want to
+[02:54] use this example to give you an overview
+[02:57] of what
+[02:58] already exists, what kind of things we
+[03:01] can do now with generative AI and what
+[03:03] we can
+[03:05] how we can use what kind of media we can
+[03:07] generate.
+[03:08] And first of all, if you're actually
+[03:10] interested in seeing how
+[03:12] these assets are how these things so we
+[03:16] I'll call them assets. So illustration,
+[03:18] clip, greeting and jingle. So there are
+[03:22] four assets. If you're interested in
+[03:24] seeing how the assets are generated,
+[03:26] there is a
+[03:27] notebook that you can check. I will not
+[03:29] go through this content of the notebook.
+[03:31] This is something we will do throughout
+[03:32] the course, but if you want to know
+[03:35] how it's done, you can check it.
+[03:37] I will not spend time on that, but
+[03:40] what I want to talk now is first of all
+[03:44] so called modalities. So modalities
+[03:48] are the things that models get as input
+[03:50] and things that models produce, models
+[03:52] generate, right?
+[03:53] So what it can be
+[03:55] in this course, we're going to focus on
+[03:56] four modalities. Modalities like text,
+[04:00] image, video and audio, right? So
+[04:03] an model can get a text that describes
+[04:07] an image and can produce an image.
+[04:09] Right? So this is a text-to-image model.
+[04:12] Uh so the task that we have here is
+[04:14] text-to-image. The the modalities are um
+[04:17] text and image. Right? So some models
+[04:19] can also include images as input
+[04:22] modalities. Right? So then we can see a
+[04:23] model card where it says image, text,
+[04:26] and video are input modalities. So this
+[04:28] is what we mean by modalities. So this
+[04:29] is the kind of
+[04:31] media kind of assets that the model can
+[04:33] generate.
+[04:34] Right? So then we can have um in this
+[04:37] particular case, in this particular
+[04:39] pipeline, for our example, we can think
+[04:41] of multiple tasks. Right? So the first
+[04:43] task is the one I described,
+[04:45] text-to-image.
+[04:46] So then you have a prompt and based on
+[04:48] this prompt, you generate an image.
+[04:51] Second task could be image editing.
+[04:53] Right? So this would be image-to-image
+[04:55] uh model. So we have image.
+[04:58] We also describe what exactly we want to
+[05:00] change. So it's image plus text
+[05:02] into image. Right? So this would be
+[05:05] image editing task.
+[05:07] Then text-to-video would be This is not
+[05:09] something we have here in this example,
+[05:12] but we give a text and based on this
+[05:14] text, we generate uh an entire video.
+[05:16] Right? But typically what we do is we
+[05:18] have already the first frame. Right? And
+[05:21] we want to animate this frame. We want
+[05:22] to do something with this frame. So this
+[05:24] would be
+[05:25] uh
+[05:26] text-to-video models. Right? So the
+[05:28] input modality Oh, sorry,
+[05:29] image-to-video. So the input modality
+[05:31] would be image and we also describe what
+[05:35] exactly like how the video should look
+[05:38] like
+[05:39] and the output modality would be video.
+[05:41] Right? And then the last two are
+[05:43] interesting.
+[05:44] Um so we have text-to-speech and
+[05:46] text-to-music. In both cases, the input
+[05:48] modality is is text and the output
+[05:50] modality is audio, but they are
+[05:52] different texts and different uh audio.
+[05:55] Right? So in the first case,
+[05:57] we actually want to do text-to-speech.
+[05:59] Right? So there is
+[06:00] a specific text that we want to turn
+[06:02] into voice,
+[06:03] but in the second case, we describe what
+[06:05] the melody is, and based on the
+[06:07] description, we create the melody. So
+[06:09] it's more like
+[06:10] here when we describe what we want to
+[06:12] get as an image. Here we want to
+[06:13] describe what we want to get as the
+[06:16] output sound, right? So even though the
+[06:18] modalities are similar, they're a little
+[06:20] bit different.
+[06:22] So for Emma's case, for Emma's card, we
+[06:25] have four assets, illustration, clip,
+[06:28] greeting, and a jingle. And then for
+[06:31] each of these things, so there are
+[06:32] different tasks,
+[06:34] text-to-image or editing,
+[06:35] text-to-speech, text-to-music,
+[06:36] image-to-video.
+[06:38] And then for each of these tasks, we can
+[06:40] have different models that
+[06:42] actually perform these tasks. So how do
+[06:44] we select
+[06:45] which model to choose? Like how do we
+[06:47] even know like how to perform this task?
+[06:49] How do we accomplish that?
+[06:51] So and this is what I want to
+[06:52] talk about for the rest of this lesson.
+[06:56] So and what we can do is we can
+[06:59] record our
+[07:02] decision or
+[07:04] what we want to do in this kind of
+[07:06] format, right? So we want to write down
+[07:09] the task, then the potential model.
+[07:11] I'll talk about like how exactly you
+[07:13] find these models.
+[07:14] Then what kind of GPU you need for this
+[07:16] model. If we're talking about open
+[07:18] weight models, open source models,
+[07:21] then
+[07:22] you download this model and you need to
+[07:25] use your own hardware for for
+[07:29] using this model, right?
+[07:30] Then if it's an open weight model, they
+[07:32] usually come with license.
+[07:34] What kind of license is this license
+[07:36] good for our use case? And then like how
+[07:40] much does it actually cost? Like how
+[07:42] much is the GPU? How long is the task
+[07:44] takes? So we need to take this into
+[07:46] account. And
+[07:48] And we also need to compare it with API,
+[07:50] right? So in this case, in our case, we
+[07:53] self-host the model, right? So we own
+[07:55] this stack. But what if we just sent an
+[07:58] API somewhere and get back the response,
+[08:00] right? Is it actually better for our
+[08:02] case or at which at which point it it
+[08:06] better to
+[08:07] uh self-host a model versus using a
+[08:10] model that is already hosted.
+[08:11] So this is something we need to
+[08:13] think about this and the first thing is
+[08:16] like how do we select a model.
+[08:18] So we know the task, right? So we know
+[08:19] the task. The task is to turn text into
+[08:21] an in an image.
+[08:24] But um like how do we know which model
+[08:26] to use?
+[08:28] There are so many models and
+[08:30] what I typically do for this is I open a
+[08:34] search engine or I open a AI assistant
+[08:37] and then I ask, hey, like this is the
+[08:39] problem I have. What kind of model I can
+[08:41] use? Right? And then typically
+[08:44] um if it's open weight models, you see
+[08:46] model cards like that. So this is going
+[08:49] to be Hugging Face. So Hugging Face is
+[08:51] the platform where that hosts all this
+[08:53] open weight models.
+[08:55] And I'm going to go back. And here we
+[08:58] can see, okay, this is the model. Then
+[08:59] we also know like they they host the
+[09:01] actual weights, right? We can see uh
+[09:04] these weights. But then we also need to
+[09:05] figure out, okay, like okay, I have this
+[09:07] model, I have this weights, but how do I
+[09:10] actually run this? Like what do I need
+[09:13] for that? So this is also something we
+[09:15] need to figure out.
+[09:16] And uh then yeah, you talk to your your
+[09:19] AI assistant uh about that or sometimes
+[09:22] there are providers like here we're
+[09:24] going to use Nimbus that already figured
+[09:27] this out and then for many models we can
+[09:29] just go ahead and with one click launch
+[09:31] a template where this model is
+[09:33] preconfigured so that there is proper
+[09:35] GPU
+[09:36] uh for this uh so it's kind of recipe,
+[09:39] right? Template.
+[09:40] The GPU that this model requires, the
+[09:43] software that this model requires for
+[09:44] serving and all the rest of the
+[09:47] configuration. So you just click it one
+[09:49] with with one click you can launch it
+[09:52] and you get it.
+[09:53] Um so this is convenient and this is
+[09:55] what I usually look at when I need to
+[09:57] host a model. Like how do I do this? Is
+[10:00] it easy? Like how much stuff do I need
+[10:02] to figure out? Do I get to just you know
+[10:05] plain GPU and figure out the rest or
+[10:07] there is a recipe that I can just use
+[10:09] and get the thing up and running
+[10:11] quickly, right? So and then
+[10:14] eventually I have a list of things that
+[10:15] I can use, like for example for text to
+[10:18] image, there are three models that I can
+[10:20] use, right? And then
+[10:22] for each different model you need
+[10:25] different hardware. So how do you even
+[10:27] choose? Like how do you know that
+[10:29] for this model I need this GPU?
+[10:32] So luckily people usually
+[10:34] you you don't just start from scratch.
+[10:37] So somebody has already figured this
+[10:38] out. If there is a recipe, there is a
+[10:40] template, you can just go ahead and use
+[10:42] it. You don't need to spend time
+[10:44] figuring this out. But sometimes there
+[10:46] is there are new models and you don't
+[10:47] necessarily have a template for that. So
+[10:50] what you can do
+[10:52] is you take a GPU that supposedly should
+[10:55] fit.
+[10:56] You can ask AI, hey I have this model.
+[10:59] So this is number of parameters and this
+[11:01] is the number of
+[11:03] so they sometimes say this
+[11:05] here.
+[11:07] Yeah, maybe that was the card I lost.
+[11:09] But they they say okay, this is the
+[11:11] number of parameters somewhere here on
+[11:13] this card and this is the precision of
+[11:15] this model and this is the GPU I have.
+[11:17] Will it fit? So the AI can give you a
+[11:20] ballpark,
+[11:21] right? But it's not always super
+[11:23] concrete. So it just gives you an
+[11:24] estimate, yeah it should fit, but there
+[11:26] is there could be some overhead that the
+[11:28] model doesn't know about, your AI
+[11:30] doesn't know about.
+[11:32] So eventually you just need to get a GPU
+[11:34] and try to run this thing and see if it
+[11:36] fits or not. But even if it fits, it
+[11:38] doesn't mean that
+[11:40] it actually performs well, right? So
+[11:42] maybe it fits but it doesn't have enough
+[11:44] room to to move. So then you not only
+[11:47] you try to run it but you also you try
+[11:49] to to use it for your task and then you
+[11:51] measure how much time it takes
+[11:52] between the request you send and the
+[11:55] response you get, right? So this is what
+[11:57] you can measure and that would be your
+[12:00] kind of performance score, right? So if
+[12:02] for
+[12:03] you can measure different things like
+[12:04] for text to speech,
+[12:06] yeah of course you you see like how long
+[12:09] it takes to to to generate the speech.
+[12:11] Like for different tasks
+[12:13] of course like if we use the same GPU,
+[12:16] the
+[12:17] the time is different.
+[12:19] And, of course, if we want to generate
+[12:21] video, and this is the heaviest
+[12:23] modality, the heaviest thing to
+[12:24] generate. Like and of course, like a
+[12:27] video consists of multiple frames. If we
+[12:29] have a 5 seconds video, it's 121 frame.
+[12:33] Now, so it's 121
+[12:36] little images. Of course, we don't
+[12:37] generate image by image. The process is
+[12:39] more streamlined, but still like of
+[12:41] course,
+[12:42] we need to spend more time
+[12:43] generating these frames rather than just
+[12:45] getting one image. So it's logical, but
+[12:48] still we want to
+[12:50] measure that. We want to run it on this
+[12:51] hardware. We want to see
+[12:53] if
+[12:54] this results are good for us or not,
+[12:56] right? So this is what we do.
+[12:59] We take a GPU, we take a model, and we
+[13:01] just try. I mean, it's it's kind of
+[13:03] logical, but this is what you still
+[13:07] probably need to do unless somebody has
+[13:09] already figured this out and there is a
+[13:10] recipe. But for models that are new or
+[13:14] maybe they are less popular,
+[13:16] you eventually will need to to figure
+[13:17] this out yourself.
+[13:19] And another important thing is these
+[13:22] models, even though they are open
+[13:23] weighted, doesn't automatically mean you
+[13:25] can use it for whatever you want, right?
+[13:28] So for example, here if we take the Sana
+[13:31] model, we can see license here. License
+[13:33] is Apache 2.0. I think this one is also
+[13:36] Apache 2.0. This is a good this is a
+[13:38] good license. So this license allows
+[13:42] commercial use. So in our case, we are a
+[13:44] toy store. So we want to send a
+[13:47] like we want to send a cart to kids. But
+[13:50] of course, like as a toy store, we want
+[13:54] the parents to come the parents of Emma
+[13:56] to come to our store and buy the
+[13:58] telescope, right? So this is a clearly
+[13:59] commercial use case.
+[14:01] So we cannot simply just take any model
+[14:03] that is available. We want to check the
+[14:05] license, right? So these two Apache 2.0
+[14:08] and MIT are good licenses. They allow
+[14:11] commercial use, but some
+[14:13] models do not have this license. So some
+[14:16] models they are more restrictive.
+[14:18] So for example, if we talk about Quen
+[14:20] image, then the license is different.
+[14:23] This license only allows for you can use
+[14:26] this model for free only for
+[14:28] non-commercial purposes and for
+[14:30] research. If you want to use it for
+[14:32] commercial purposes, then you need to
+[14:33] get a separate license and I don't even
+[14:36] know what the terms are there, right? So
+[14:38] then you you have to be careful. You
+[14:39] cannot you need to to do your due
+[14:42] diligence and you need to check if this
+[14:44] model
+[14:45] has the license you can actually use for
+[14:48] your use case, right? If it's a
+[14:50] research, fine. But yeah, for commercial
+[14:53] usage you need to use a different model.
+[14:56] And another thing you need to consider
+[14:58] is I think I was I mentioned that
+[15:00] already.
+[15:03] We can just take an a model that
+[15:06] somebody else hosts like OpenAI, right?
+[15:09] And we can just send a request to OpenAI
+[15:11] and we can ask it to generate an image.
+[15:14] And
+[15:16] in some cases it's fine, but in this
+[15:19] case the model
+[15:21] is closed. We don't own the stack end to
+[15:23] end, which means that
+[15:26] we can build things around this around
+[15:29] this API call, but then it's up to the
+[15:31] model provider at some point to decide
+[15:34] that okay, we want to discontinue this
+[15:36] model.
+[15:37] And this is exactly what happened to
+[15:40] Dali 2 and 3 this year. So it affected
+[15:43] me personally.
+[15:44] I had a pipeline for generating
+[15:46] horror stories for kids
+[15:47] and the for illustrations I used Dali 2
+[15:50] and 3.
+[15:52] It was fine. Like it was not the best
+[15:53] model, but it was really good for my use
+[15:55] case. But when the model was
+[15:57] discontinued, I had to redo my pipelines
+[15:59] and the models the alternatives
+[16:01] that I had for this model
+[16:04] they weren't good. They were more
+[16:05] expensive. So at the end I had to spend
+[16:07] time trying to tune these models to give
+[16:10] me something that resembled the previous
+[16:13] illustrations.
+[16:14] So it was a lot of like I had to spend a
+[16:16] lot of time on that. So it's not
+[16:17] pleasant.
+[16:19] And then we we see that yeah, OpenAI
+[16:21] discontinued another model. So when we
+[16:23] have these closed models,
+[16:24] um
+[16:25] we are at the mercy of the provider to
+[16:28] keep running this. And if they see that
+[16:30] the usage drops, they can see they can
+[16:32] decide unilaterally that okay, we're no
+[16:34] longer supporting it. Sorry. But if we
+[16:38] have the model, if we store if we
+[16:40] download this model from Hugging Face
+[16:41] and we store it somewhere in our file
+[16:43] storage,
+[16:45] then we own the stack end to end, right?
+[16:47] So we can do whatever we want with this
+[16:48] model. Of course, if the license allows
+[16:50] that.
+[16:51] Um
+[16:52] we can host it ourselves and nobody can
+[16:55] just pull the plug and remove this model
+[16:58] because we own it, right? So the
+[17:00] things like that
+[17:02] would not happen to me like if I
+[17:04] self-hosted this,
+[17:05] right?
+[17:06] Um so then these are the things you need
+[17:08] to keep in mind, right? When you
+[17:11] generate media and then and you have a
+[17:14] decision record like that. Okay, this is
+[17:16] my task. This is the model I think that
+[17:18] works. You can of course have multiple
+[17:20] models.
+[17:21] Then you check that license works for
+[17:23] you. Then you see what is the cost
+[17:26] for this. Okay, I run this on GPU. It
+[17:28] takes two minute.
+[17:30] Therefore the price for generating I
+[17:32] don't know this many assets would be
+[17:34] this. And then you can also compare it
+[17:35] with API. And for some things API could
+[17:38] turn out cheaper. For some things
+[17:41] self-hosting could be cheaper, right?
+[17:42] And then you just need to to do this
+[17:44] calculation to see what makes sense.
+[17:47] So
+[17:48] this was more like a theoretical
+[17:50] overview of what things are there. There
+[17:52] are different models, there are
+[17:53] different modalities, and there are also
+[17:56] like one click setups where you can just
+[17:59] go ahead and click
+[18:01] and have the infrastructure ready for
+[18:04] media generation.
+[18:05] You will see all that in the next
+[18:06] lessons. So for me, I just wanted to
+[18:09] give you an overview.
+[18:10] But there is one more thing I wanted to
+[18:12] talk about is consistency.
+[18:15] So
+[18:16] what is this consistency? Why we should
+[18:18] care about this? So I'll spend some time
+[18:20] uh in the next lesson about that.
+[18:23] Um and also uh go through the
+[18:25] references. Maybe you will also find
+[18:28] something interesting like for example
+[18:29] these two the last two are some use
+[18:31] cases where
+[18:33] you can see in action like these media
+[18:35] generation
+[18:36] uh models. So how can they look in a
+[18:39] product? Right? So feel free to check it
+[18:42] and see you in the next video.
