@@ -1,0 +1,212 @@
+[00:00] In the last lesson, you generated your
+[00:02] first asset. Now say you have a worker
+[00:04] script that generates media on GPU.
+[00:08] To run it in a cloud GPU, you package it
+[00:10] as a container image. That is the
+[00:13] easiest way to reproduce your runtime
+[00:15] environment.
+[00:16] The GPU host runs only on what is in the
+[00:20] image. It doesn't know about your
+[00:22] laptop, your virtual environment, or at
+[00:25] the token in your shell.
+[00:27] So in this lesson, we start from what
+[00:29] goes wrong. We trace it each symptom
+[00:32] to one line in a broken Docker file and
+[00:35] fix it.
+[00:36] So what is the image?
+[00:39] Image is a package that you built, and
+[00:41] the container is that package running on
+[00:44] GPU host. So here's the diagram that
+[00:47] represents the image. So Docker image is
+[00:50] a
+[00:51] packaged layers where we have the base
+[00:54] layers with the
+[00:57] some pinned versions
+[00:59] of the basic software as a CUDA runtime,
+[01:02] Python, PyTorch. Then we usually have
+[01:05] the dependency layers as a diffusers,
+[01:07] transformers, other libraries.
+[01:10] And the last layer on top of it is
+[01:12] application layer. This is the code that
+[01:15] you develop, you built, and you want to
+[01:17] run in the Docker container. So and
+[01:20] usually this layer changes most often.
+[01:24] At runtime,
+[01:25] the worker that we create
+[01:29] starts from the the snapshot from our
+[01:32] Docker image.
+[01:33] It's running on the host machine with
+[01:36] GPU.
+[01:37] And to run it, we usually this Docker
+[01:40] image, we need
+[01:42] model weights that, for example, can be
+[01:45] downloaded directly from the Hugging
+[01:47] Face or can be baked into the model
+[01:49] itself or can be mounted through
+[01:53] mounted like through volumes to your
+[01:56] container.
+[01:58] And also you need to pass
+[01:59] uh runtime settings, for example, the
+[02:02] some secrets.
+[02:04] So on the GPU host, uh
+[02:07] when we need to when we're running the
+[02:08] model, it takes
+[02:11] uh
+[02:11] weights from the cache,
+[02:15] loaded into the memory,
+[02:17] and then your worker process, for
+[02:19] example, this batch inference . py can
+[02:22] use it. And when
+[02:24] it's running and generating results, we
+[02:26] can
+[02:27] save the result into some to some local
+[02:30] directory that can be also mounted
+[02:34] volume. So like it can be saved to the
+[02:36] external object storage or shell file
+[02:39] system to keep these results after
+[02:41] container dies.
+[02:46] So this is the guide is about how to
+[02:48] build the
+[02:50] good Docker containers that can run your
+[02:54] GPU workloads and what usually breaks on
+[02:57] GPU host. So here's the few
+[03:01] symptoms and problems. For example, the
+[03:03] containers fails
+[03:05] right after the image pull or the torch
+[03:09] CUDA is
+[03:10] not available on the GPU and
+[03:13] at the runtime or for example that the
+[03:16] push and pull takes forever
+[03:19] and the image because the image is huge.
+[03:22] So we have few section
+[03:25] in this guide so you can go
+[03:28] in this section and check what is going
+[03:30] on
+[03:31] in the bad Docker file and how it can be
+[03:35] fixed.
+[03:36] And at the end you'll see that
+[03:41] the final Docker
+[03:43] file that we'll use in the next lesson
+[03:46] and we try to keep it as clean as
+[03:49] possible and apply all good practices.
+[03:53] So
+[03:53] please go through this guide
+[03:56] step by step and here you'll see that
+[04:00] for example the bad examples that we'll
+[04:02] in this Dockerfile.bat
+[04:04] and also that
+[04:06] how it can be fixed and what's wrong
+[04:09] here and and why.
+[04:12] Let's go through all the sections and
+[04:14] highlight important things that you
+[04:16] might need.
+[04:17] So first of all, use base image that
+[04:21] is compatible with
+[04:24] platform that will host your Docker
+[04:27] container. So in Nimbus and Serverless
+[04:30] CI, so we support
+[04:32] Linux AMD 64
+[04:34] and
+[04:36] the CUDA environment that from version
+[04:39] 13. When you build your Docker image and
+[04:42] install dependencies, it's very
+[04:44] important to understand that
+[04:47] like based on the this layer nature of
+[04:51] Docker containers, there are some layers
+[04:53] that
+[04:55] usually don't change during the project
+[04:58] and there are the application layer that
+[05:00] contains the configurations and code
+[05:03] that change very often.
+[05:04] It means that
+[05:06] if you need to rebuild image, so it's
+[05:08] good to have
+[05:10] to keep on like update only this
+[05:12] application layer and don't reinstall
+[05:14] old heavy layers that will take time.
+[05:18] It's important to keep the order where
+[05:21] you first install the depend main
+[05:24] dependencies from your requirements.txt
+[05:26] file, for example, and then you copy the
+[05:30] latest
+[05:31] updates from your application. As you
+[05:34] know, the models can be very heavy
+[05:37] and it's possible to bake them into the
+[05:40] Docker image, but it make the images
+[05:43] very big and it affect the speed and
+[05:47] time actual time that needs to upload
+[05:50] the image to the Docker registry and
+[05:52] then download it it to
+[05:55] to machine to the instance that is
+[05:57] running. So keeping the
+[06:00] Docker images as slim as possible will
+[06:03] benefit. You You can either download
+[06:05] model at runtime every time when you run
+[06:08] something
+[06:10] in that container, or you can save that
+[06:12] model into S3 bucket or shared file
+[06:15] system and mount it into the container.
+[06:19] So
+[06:20] support [clears throat] this through
+[06:22] volume
+[06:23] argument, so you can put it
+[06:26] into shared file system, for example, or
+[06:28] S3 bucket and every time it will just
+[06:31] load the model from
+[06:33] that storage. So and it will like speed
+[06:35] up the process of starting your
+[06:38] workload.
+[06:40] The secrets and story files.
+[06:43] Whenever you need to pass the
+[06:45] some secrets to your running container,
+[06:50] it's the bad idea to bake it into the
+[06:53] image itself, but you can pass it into
+[06:56] the running container at start.
+[06:58] And there are like few options, for
+[07:00] example, that you can pass it through
+[07:02] the command when you run the container.
+[07:05] In the
+[07:07] we have a separate
+[07:09] argument and secret that can pass the
+[07:13] secret through secret stash. This is a
+[07:16] separate service in
+[07:18] that keep secrets and make it simple to
+[07:22] use them through different services.
+[07:25] The application or workload that you run
+[07:27] inside the container
+[07:29] dies when the container stops.
+[07:31] For example, if you have the batch
+[07:34] process process that use GPU and
+[07:37] generate some inference, for example,
+[07:39] for the batch of your
+[07:40] profiles,
+[07:42] it save and save it all this results
+[07:45] into some like local temp slash results.
+[07:49] After the process complete,
+[07:52] your container will be stopped
+[07:55] and everything was written into the
+[07:58] local file system will disappear. To
+[08:00] keep your results
+[08:03] available after the
+[08:06] container dies, you need to store them
+[08:09] in persistent environment. So, the good
+[08:11] idea is to mount the bucket or shared
+[08:15] file system into the container
+[08:17] and make it like mounted into for
+[08:19] example the data
+[08:23] uh slash data directory and then you
+[08:26] save your files into this data and after
+[08:30] the work is job is done you can just go
+[08:35] to to this bucket and access your files.
+[08:38] So,
+[08:39] go through this guide,
+[08:40] check
+[08:41] all
+[08:43] problems and solutions for bad Docker
+[08:46] file and check the fixed Docker file
+[08:48] and you are free to play with it and
+[08:53] build it yourself and try to run it.
+[08:56] We'll use already pre-built Docker image
+[09:00] to run our next examples. So, you don't
+[09:02] need it, don't need to build it.
+[09:06] But it's good to experiment.

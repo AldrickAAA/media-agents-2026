@@ -1,0 +1,408 @@
+[00:00] Welcome to the next lesson. Today we'll
+[00:02] talk about serving versus batch
+[00:04] inference.
+[00:05] Uh we'll consider two different
+[00:07] approaches and patterns to run inference
+[00:10] and
+[00:11] try to run the image and video
+[00:14] generation pipeline
+[00:16] for Christmas challenge. So we'll help
+[00:19] Santa to generate personalized greetings
+[00:22] cards for kids and
+[00:25] see how different models behave for this
+[00:28] specific task.
+[00:30] This is what we are going to do. Let's
+[00:32] say we have a Santa list with like 20k
+[00:35] children.
+[00:36] For each child we need to extract the
+[00:39] important information about their name,
+[00:42] age, their
+[00:44] wish, [snorts] what they want to get as
+[00:47] a gift for Christmas. And with this
+[00:49] information we can generate a bunch of
+[00:50] media assets. We start with generating
+[00:53] the illustration of the wish. Let's say
+[00:55] this is the MS telescope.
+[00:58] And also we can generate the greeting
+[01:01] for the child.
+[01:04] Then we can use the generated image and
+[01:08] the wish to generate the card. So let's
+[01:10] say that we can put the image of the
+[01:12] card and add the wish and the text. So
+[01:15] we can for example print it out and send
+[01:17] it in digital copy. But we also can
+[01:19] generate the video. So we can take the
+[01:21] image and generate animated
+[01:23] clip for these greeting cards. Then we
+[01:26] can add music and then mix everything
+[01:29] together to get the final animated
+[01:30] greeting cards so that that with the
+[01:33] video with the music
+[01:36] on background and some spoken greeting.
+[01:38] And we need to run this
+[01:41] process for each kid.
+[01:44] Just a quick note about what you can
+[01:45] expect. So to run example
+[01:48] for this lesson
+[01:50] it will take around 2.6 dollars of
+[01:54] compute at regular price or like 1.2 at
+[01:57] spot pricing. So we'll for this lesson,
+[02:01] we'll recommend to use H100 or above.
+[02:04] So, because L40S is not sufficient to
+[02:06] run
+[02:07] video model
+[02:09] V 1 2.2.
+[02:11] So, that's why but still it's like we'll
+[02:13] generate just 10
+[02:16] 10 cards. So, it will not take much time
+[02:19] and much money.
+[02:23] So, why is it batch?
+[02:25] For with online inference that for
+[02:26] example can be used in
+[02:29] online application or agent
+[02:31] the agent need for example to have one
+[02:34] generate generated media assets per
+[02:37] request. So, it can call the model and
+[02:39] get the
+[02:40] result back. So, this is what we did in
+[02:43] lesson two
+[02:44] for with the first generation. We had
+[02:46] the endpoint that could run our model
+[02:49] and we can send our request to that.
+[02:51] There are situations when we don't need
+[02:53] to get our request in real time.
+[02:55] We can wait and quite this is
+[02:58] specifically important when we need to
+[03:00] process thousands of requests. For
+[03:02] example, with
+[03:04] 200K
+[03:05] kids profile, we need to process all of
+[03:07] them and we can do it offline. So, and
+[03:10] this batch inference or batch processing
+[03:13] this is a pattern that mostly used for
+[03:15] such use cases.
+[03:17] Here are some numbers from
+[03:19] just from our for our Santa model to
+[03:22] with generated image on H100
+[03:26] that that shows the time
+[03:29] per request. So, when we need to
+[03:31] generate one image, so it it took 1.17
+[03:36] seconds to get response from the model.
+[03:39] And with the job, when we run for
+[03:41] example like three jobs,
+[03:43] each image generated at 0.78 second.
+[03:47] This is because the network. So, the
+[03:48] same GPU, the same image, the same
+[03:50] amount of like GPU work, but because we
+[03:53] sent request and awaiting the request
+[03:56] through network and it takes time to
+[03:59] send the image back to us. It takes much
+[04:02] uh longer. So, imagine if we have
+[04:05] 200 K
+[04:07] images to to generate, it will take 65
+[04:10] hours. We in a job port, it will do uh
+[04:13] in 44 hours.
+[04:15] This rough estimation and um you Of
+[04:18] course, it's possible to optimize
+[04:20] the how endpoints works, but in general
+[04:22] the for when we process the batch data
+[04:25] points and generate the many many uh
+[04:29] media assets, so batch inference is much
+[04:31] cost and time efficient.
+[04:33] About the use case, uh we'll have um the
+[04:36] file,
+[04:38] the kids.csv with uh 200 kids and Emma
+[04:41] our Emma first uh and for each kid we'll
+[04:44] have such kind of information. So, this
+[04:47] is a kid name, age, uh wish list, the
+[04:50] average generated already, so we don't
+[04:52] have uh use LLMs external LLMs here, uh
+[04:55] the greetings and the prompt that we
+[04:58] already can use uh in our uh greeting
+[05:01] cards. So, with this information we'll
+[05:03] have a few steps in our pipeline as we
+[05:06] already saw in the diagram. So, uh
+[05:09] generate illustration, combine the
+[05:11] cards, the uh write generate the clip,
+[05:14] the video clip, then uh generate audio
+[05:18] greetings and mix everything together.
+[05:21] So, from uh the import that we want to
+[05:24] keep the consistent visuals from the
+[05:27] image and uh
+[05:29] inside the final the video, of course.
+[05:32] As already discussed, the
+[05:34] online serving is the not the best
+[05:36] option for such kind of tasks and in
+[05:39] Nimbus LLM AI we have a separate
+[05:41] primitive, uh separate service, the jobs
+[05:43] that can help to run this batch
+[05:45] processing, batch inference in the most
+[05:47] efficient way. So, uh for the job the
+[05:50] interesting point for the job is that
+[05:52] when you create the job uh
+[05:54] it's automatically
+[05:56] uh provision all resources that you need
+[05:58] with GPU, then it's run the your process
+[06:00] for the batch inference for all these
+[06:01] kids
+[06:02] uh for Santa, and when it's complete it
+[06:05] stops and shut down all resources. So
+[06:08] you don't need to pay for idle
+[06:10] GPUs.
+[06:12] Let's look in the pipeline that will run
+[06:14] more in more detail.
+[06:16] So we'll read the kids profile from CSV
+[06:19] file. We'll extract the important
+[06:21] information from there.
+[06:24] At step two, we'll generate illustration
+[06:26] using Sana model.
+[06:29] And then in that illustration will be
+[06:31] used first to
+[06:33] bring to create the cards using pillow
+[06:36] on on CPU and also generate the video
+[06:39] clip
+[06:41] with one model.
+[06:43] In parallel, we'll run not in parallel,
+[06:44] but as a next step, separate step, we'll
+[06:47] generate the greetings
+[06:50] and then we'll mix everything together
+[06:53] to get the final
+[06:55] MP4 file for our greeting cards that
+[06:58] will be saved
+[07:00] in some storage.
+[07:02] To run this pipeline, we'll use
+[07:06] separate
+[07:08] script
+[07:09] batch inference.
+[07:11] We will not go now through all of these
+[07:14] codes, but we can just look inside
+[07:17] of this runs run function, the main
+[07:19] running function that
+[07:21] first start with created some timestamps
+[07:23] that we need to track that how much time
+[07:25] each step takes. And then for each step,
+[07:28] we just go through that for each profile
+[07:31] in our kids
+[07:32] .csv file and do the job. We do either
+[07:36] generate something
+[07:37] images or generate clips and then we'll
+[07:40] just mix everything together.
+[07:42] After all, we'll just save the metrics
+[07:44] for each separate step and for the whole
+[07:46] pipeline so we can later in the next
+[07:48] lesson to compare efficiency of
+[07:52] each and and calculate costs for each
+[07:54] step.
+[07:57] Okay. The next question is how to run
+[07:59] it.
+[08:00] You have two options
+[08:02] to run it. You can use the lab that we
+[08:04] already used in lesson two, or you can
+[08:06] use the job as through and run this
+[08:09] batch inference through CLI just in one
+[08:11] single command.
+[08:13] So
+[08:14] we offer you to as a step one to build
+[08:17] everything in develop.
+[08:20] You just open the Jupiter notebook that
+[08:22] we have for this specific case. So this
+[08:25] one the Santa and it it has the the
+[08:29] whole like step for generating the final
+[08:32] result.
+[08:33] It starts like with generating each step
+[08:35] just step by step. So extract text. We
+[08:39] generates image just by downloading the
+[08:43] Santa model weights into this GPU,
+[08:45] generate the image.
+[08:47] Then we can create this kind of cart
+[08:49] using pillow
+[08:51] on CPU only.
+[08:53] Then we do
+[08:54] generation for the clip. So we download
+[08:57] image videos for
+[09:00] one model
+[09:02] so we can use it to generate videos.
+[09:04] The same we do with the greetings.
+[09:06] >> Merry Christmas.
+[09:07] >> So then we can mix everything together.
+[09:10] So we have this cart that is animated
+[09:12] and with audio.
+[09:13] >> Merry Christmas.
+[09:14] Santa heard you wished for a telescope.
+[09:17] >> And at the end the example how to run
+[09:20] the same pipeline with all these steps
+[09:22] but for
+[09:23] three kids. You can change it to 10
+[09:25] whatever but
+[09:27] this is exactly that batch inference
+[09:29] pipeline that we'll later use as a
+[09:32] serialized job.
+[09:36] Okay, let's talk about job.
+[09:39] The jobs are separate primitives in
+[09:43] serialized AI
+[09:45] that can be used for
+[09:47] different kind of
+[09:49] finite
+[09:50] calculation tasks that you can just run
+[09:52] and forget and it will automatically
+[09:54] shut down resources. So to create job
+[09:58] the interface to create jobs jobs pretty
+[10:00] the same as for develops and endpoints.
+[10:03] So in the creation form we need to
+[10:05] select we can select some template if we
+[10:09] need or can specify our own image entry
+[10:12] point command
+[10:14] for this container.
+[10:16] Set up environment variables if we need
+[10:18] select GPUs. So for this lesson we used
+[10:22] H100 or H200. So actually you can
+[10:26] choose
+[10:27] and also like to recommend to use
+[10:30] preemptible so you can check that this
+[10:31] is the
+[10:33] price for regular H100 and for today and
+[10:38] for the preemptible price is 2.4 per
+[10:41] hour right now in this region. It can
+[10:44] the preemptible price can differ
+[10:46] through region to region so you can
+[10:48] check and optimize.
+[10:50] Okay, then
+[10:53] we use the basic preset
+[10:55] and
+[10:56] yes and for pricing and for pricing
+[10:58] actually the if we use preemptibles we
+[11:01] need to
+[11:02] set the
+[11:03] pricing policy. So pricing policy the
+[11:06] simplest one is the just follow the spot
+[11:08] price and this will be the the price you
+[11:11] you'll pay for this GPU or you can
+[11:13] create a separate policy. For example,
+[11:15] you want to pay a maximum 2.15 per GPU
+[11:19] hour and in this case the platform will
+[11:22] try to find the GPU for you for this
+[11:24] price and can run this job
+[11:27] for this price when it's available at
+[11:29] this price.
+[11:32] Okay, and
+[11:34] that's it. So you just create the job.
+[11:37] You can run it through
+[11:40] UI or which is more
+[11:43] easier
+[11:44] is to run it through CLI. So this is the
+[11:47] example of command that you can run this
+[11:48] job through CLI.
+[11:50] So here we specify the platform and
+[11:52] preset for our GPU or we specify the
+[11:55] disk size. So I recommend to use 500
+[11:59] GB
+[12:00] because it affect the downloading and
+[12:01] uploading speed and
+[12:04] this is important for our
+[12:06] big Docker images and
+[12:09] and
+[12:10] models.
+[12:11] So we use preemptibles here with a
+[12:13] following spot price policy.
+[12:15] Uh timeout is two hours. So it takes 30
+[12:18] to 40 minutes to run the whole pipeline
+[12:22] in H100.
+[12:24] But so you you will have some room if
+[12:27] some I don't know, something will take
+[12:29] longer.
+[12:31] We don't restart if something fail. So
+[12:33] again we
+[12:35] reduce the
+[12:37] amount of money we'll spend on this job
+[12:39] if something will go wrong.
+[12:41] And we also want to save our results. So
+[12:43] the the point here is that when job
+[12:46] complete, it automatically shut down all
+[12:47] resources. It mean that every data
+[12:50] stored in the local file system inside
+[12:52] the container will disappear. To keep
+[12:54] the results of our pipeline for the next
+[12:57] use and to to make them available after
+[12:59] job complete, we need to save them
+[13:01] either in object storage, so S3 bucket
+[13:05] or shared file system. And this is how
+[13:06] we can connect them.
+[13:09] So
+[13:10] above at the at the beginning of this
+[13:12] this section with job, there is an
+[13:14] instruction how and links how to create
+[13:16] buckets in Nimbus and how to create
+[13:20] them.
+[13:22] And then how to you can connect them to
+[13:24] the container just in as a single
+[13:26] command.
+[13:27] And this is the
+[13:29] command that will run inside container
+[13:32] that just run this batch inference
+[13:34] pie
+[13:35] file with
+[13:37] some arguments. The same as we run the
+[13:40] last cell in Jupyter Notebook.
+[13:43] So after you run it, it will take time
+[13:45] to provision and start the the job. And
+[13:48] when it will complete, you'll get your
+[13:51] results back.
+[13:53] And the results will be saved into
+[13:55] object storage. Let me just go to the
+[13:57] object storage.
+[13:59] This is our
+[14:01] our object storage. Let's go to batch
+[14:03] inference.
+[14:05] Yeah, this is the last jobs.
+[14:09] So you'll see the batch metric metrics
+[14:11] for this batch run
+[14:13] that we'll use in lesson five and all
+[14:16] generated
+[14:17] media assets for every kit.
+[14:19] So you can download it from here.
+[14:21] Uh you also can use UI to upload some
+[14:24] data to the S3 bucket if you like or
+[14:27] download it from here, but you also can
+[14:30] do it automatically through CLI and AWS
+[14:34] commands. So you can download it
+[14:36] using AWS CLI commands
+[14:39] if you like.
+[14:41] And then clean up.
+[14:43] After your job complete, you'll see this
+[14:46] beautiful green status. It means that
+[14:49] you can go to object storage and get
+[14:51] your results
+[14:52] and you don't pay anything for GPU now,
+[14:56] so you are safe. This two like three
+[14:59] commands that are helpers that can show
+[15:01] you the can list all jobs and endpoints
+[15:04] that you have running now, running
+[15:06] already completed with the statuses. So
+[15:09] if you prefer to use CLI for example,
+[15:11] the only thing that you'll like be
+[15:13] paying and we'll still pay for is object
+[15:16] storage. The price for S3 object storage
+[15:19] is much lower than GPU, so it's fine to
+[15:21] keep the object storage
+[15:24] during the whole our course.
+[15:26] So this is the pipeline that can run all
+[15:28] these calculation steps and media
+[15:30] generation steps
+[15:32] as a batch job and it means we use
+[15:36] the the same GPU for each tasks
+[15:39] the whole time and for example the CPU
+[15:42] tasks that we're running here, they also
+[15:44] running on GPU instance, but
+[15:47] they are pretty fast and we don't spend
+[15:50] much money here, but you'll see that and
+[15:52] there are a lot of improvements and
+[15:54] optimization that can be done in terms
+[15:55] of like speed and scaling and costs etc.
+[15:59] And all these question we'll consider in
+[16:01] module three, but here we just show that
+[16:03] how it works and in the next [music]
+[16:05] lesson we'll
+[16:07] analyze so how well it works and how
+[16:09] much money we will spend and you'll find
+[16:12] some spots that can be optimized.
+[16:15] So have fun and play with it.

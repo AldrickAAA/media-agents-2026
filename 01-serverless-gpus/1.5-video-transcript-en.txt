@@ -1,0 +1,239 @@
+[00:00] Let's discuss how to measure startup
+[00:02] load and generation costs.
+[00:04] So, imagine that Santa helps run a batch
+[00:08] job on H100 GPU. It made animated some
+[00:11] greeting cards
+[00:13] with illustrations and video clips, etc.
+[00:16] So, the worker like run for some time
+[00:18] and but now we need to understand how
+[00:21] much does one card, the final result
+[00:24] costs and what will be the cost
+[00:27] projection for
+[00:29] 200,000 kids.
+[00:32] In the previous lesson, you run the
+[00:35] batch inference for
+[00:37] 10
+[00:38] kids
+[00:39] and you generated the matrix batch JSON
+[00:43] file that you can used
+[00:45] for this lesson.
+[00:47] But we also prepared a few example runs
+[00:51] and metrics for different GPUs, H100,
+[00:55] H200 and RTX Pro 6000 that you can find
+[01:00] in assets example runs.
+[01:03] In these files, you can find the basic
+[01:05] information about the run with GPU,
+[01:08] region, the start and finish
+[01:11] as well as the latency for each kid for
+[01:15] different steps. So, here's the text for
+[01:17] example. Here's the illustration
+[01:21] and
+[01:22] here's like
+[01:24] the time for video generation for clip.
+[01:27] So, it's 74 seconds in average.
+[01:32] So, all this information is very
+[01:34] interesting and important to have for
+[01:36] each your generations to keep track on
+[01:40] the own costs. Let's look on what we get
+[01:44] from the that information. Here's the
+[01:46] different steps, the text processing,
+[01:49] illustration generation with Santa, then
+[01:52] a card, then
+[01:54] clip animation with VRAM 2.2.
+[01:57] So, this is how much time it to download
+[02:00] the model.
+[02:02] And this is how much time it takes to
+[02:04] generate one asset. So, the Sana took 90
+[02:08] seconds to download the model. One 2.2
+[02:11] took
+[02:13] about 1,000 seconds to download the
+[02:15] model weights.
+[02:17] And here's the generation time. So, the
+[02:19] average for clip generation was 76
+[02:23] seconds.
+[02:25] To estimate the projected cost per
+[02:28] generated asset,
+[02:30] it's important to separate two different
+[02:32] components. The first component, this
+[02:34] blue
+[02:35] blocks here are about
+[02:38] fixed cost per run.
+[02:41] This is the time that we need, for
+[02:42] example, to
+[02:44] start container, download model weights,
+[02:47] do some preparation, etc. So, it's
+[02:50] almost stay fixed from run to run.
+[02:54] And the second part, the orange here,
+[02:57] it's
+[02:58] how much
+[02:59] money we pay per card. So, this is the
+[03:01] exactly generated time multiplied by
+[03:04] price per second for our GPU
+[03:07] cost.
+[03:08] To get the final cost, we need just sum
+[03:10] up these two components.
+[03:12] We should note that we keep out of our
+[03:15] compilation the cost for storage and
+[03:17] container disk. So, we use 500 GB disk
+[03:20] that cost around 5 cents per hour. So,
+[03:22] it's just 1% of regular H100 price.
+[03:27] Also, the first asset generation usually
+[03:30] takes longer than the next one. So, this
+[03:32] is the kind of warm up
+[03:35] per run. And we also like remove it from
+[03:37] the calculations. And
+[03:39] everything around run like fails and
+[03:41] retries, whatever, so engineering
+[03:43] operations we also like remove it. So,
+[03:45] we'll just look on the pure
+[03:49] running and generation components.
+[03:54] Also, because the prices can vary,
+[03:56] specifically the spot pricing,
+[03:58] we fixed the prices that we use here for
+[04:01] calculation uh to these numbers. So it
+[04:04] will be much easier to
+[04:06] uh run it and uh validate results every
+[04:09] time. But if you want to do the same by
+[04:12] yourself, please uh find the example
+[04:15] with measuring costs.
+[04:18] And here you can uh first uh
+[04:21] evaluate costs for your generation that
+[04:25] you run in the previous lesson or for
+[04:27] your adapted examples. And you also can
+[04:29] update prices here, so you can
+[04:32] uh
+[04:33] find a real
+[04:34] uh
+[04:35] cost for your specific project, your
+[04:37] specific run.
+[04:40] It's also the good
+[04:42] um good exercise to check the prices for
+[04:45] similar generation in other providers,
+[04:47] for example, who can as a
+[04:50] that can provide models via API, so it's
+[04:53] much easier. But so we took this price
+[04:56] as the reference. Again, it can vary. Uh
+[04:59] we need to double check the it's
+[05:01] correct, but we'll use this price to for
+[05:04] comparison reason.
+[05:07] And um
+[05:08] in the Jupyter Notebook that you run
+[05:11] about this to measure the costs, you can
+[05:13] generate this kind of interesting
+[05:15] uh results. So this this chart shows how
+[05:19] the batch size uh
+[05:21] affect the projected cost per one
+[05:25] generated asset. Here was the the price
+[05:27] for
+[05:28] one generated asset. And
+[05:31] as soon as the batch
+[05:34] number of generated assets grows, we'll
+[05:36] see that the price per asset will go
+[05:39] down.
+[05:40] Another interesting
+[05:42] line here shows that what will happen
+[05:45] if, for example, we avoid downloading
+[05:47] model weights every time we run the
+[05:50] batch inference. So if we have some if
+[05:53] we somehow cache this weights on our
+[05:55] machine and avoid that 1,000
+[05:58] seconds for downloading them, so we'll
+[06:00] see that the price will drop
+[06:02] significantly even for first run, and
+[06:04] then goes to the similar value as
+[06:08] the price for n
+[06:10] equal to 200.
+[06:12] It's always interesting to compare
+[06:13] different GPUs because
+[06:15] somehow sometimes the GPUs that costs
+[06:18] more per hour can bring the
+[06:21] like lower
+[06:24] cost per asset. Or sometimes that
+[06:27] the the slowest GPU as in our case this
+[06:31] RTX Pro 6000 that takes
+[06:33] like 1.6 times slower to generate one
+[06:37] card
+[06:38] actually costs less than more like
+[06:41] performer GPU. So with this information
+[06:44] you can optimize whether the costs or
+[06:48] speed that you need to generate for your
+[06:50] batch.
+[06:51] Another interesting
+[06:53] insights here is how dramatically spot
+[06:56] prices change the cost per
+[06:59] asset.
+[07:01] So these are the black dots here are
+[07:04] prices with regular GPUs. [snorts] So on
+[07:07] RTX 6000 it was
+[07:09] 0.63 per asset asset. With spot prices
+[07:13] it dropped to 0.048
+[07:15] right? And here the you can see that
+[07:18] the prices for
+[07:20] spot prices for H 100
+[07:23] was like low enough so that
+[07:27] cost per one asset dropped even further.
+[07:29] And in this way we can see that H 100 is
+[07:32] a winner in terms of cost per asset.
+[07:35] Again, so based on this information just
+[07:38] regular price and performance we can see
+[07:40] that RTX 6000 the obvious
+[07:45] much cheaper, right? So this is our
+[07:47] winner here. So spot prices bring us the
+[07:49] new winner and H 100 is the the one that
+[07:54] win this competition for this specific
+[07:56] run
+[07:57] and this specific day with that the spot
+[07:59] price that we had at that time.
+[08:02] Now the good question is
+[08:05] what should I choose self-hosted with
+[08:07] the serverless GPUs or using API by
+[08:11] other provider where you can just
+[08:13] generate something through API.
+[08:16] We don't discuss the speed
+[08:19] speed of the generation and
+[08:23] how much efforts it needs to just use
+[08:26] API or set up serverless, but if you
+[08:29] follow the our examples in lesson two
+[08:32] and lesson four, you can see that actual
+[08:35] the time to set up everything and use
+[08:38] serverless for this
+[08:40] batch inference
+[08:42] for me the generation is not high and
+[08:45] it's pretty affordable
+[08:47] for most teams and so we can skip it and
+[08:51] compare and look only on prices here.
+[08:53] So what is interesting? This
+[08:57] dashed line here, this is our benchmark
+[09:00] 0.2
+[09:02] 0.25 per clip that we used for
+[09:06] comparison from the external provider.
+[09:09] And these two lines are actual
+[09:12] costs per assets
+[09:14] for different number of batch size.
+[09:18] So with a regular price at 4.5, so we
+[09:22] can see that break even point is around
+[09:25] 15 clips and if your batch is the above
+[09:30] these numbers,
+[09:32] you'll get the lower price per asset and
+[09:35] it will be much more cost efficient to
+[09:37] use serverless jobs.
+[09:40] For spot prices, the break even actually
+[09:43] is only five clips. It means for that
+[09:46] for most more less regular and
+[09:49] production workloads, serverless jobs
+[09:52] and the GPUs at Nimbus will be
+[09:55] more cost efficient than this specific
+[09:58] benchmark number.
+[10:01] Of course, it will depend on your use
+[10:02] case,
+[10:03] what you generate and what other
+[10:07] components can affect the final price.
+[10:10] Now your turn. Please go to the
+[10:13] notebook,
+[10:15] run estimation for your project, for
+[10:19] your runs, and share results with us.
+[10:22] And it will be interesting if you have
+[10:25] if you find the benchmark that
+[10:28] the lower costs
+[10:31] for the media generation that we showed
+[10:34] you here.

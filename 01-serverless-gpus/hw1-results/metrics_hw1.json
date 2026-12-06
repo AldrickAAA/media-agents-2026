@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "2026-12-06T23:25:56Z",
+  "model": "Efficient-Large-Model/Sana_1600M_1024px_diffusers",
+  "modality": "Image",
+  "run_mode": "Endpoint",
+  "gpu": "L40S",
+  "region": "eu-north1",
+  "size": "512x512",
+  "num_inference_steps": 20,
+  "guidance_scale": 4.5,
+  "startup_s": 129.0,
+  "load_s": 49.8,
+  "load_wait_s": 0.1942,
+  "hourly_price_usd": 0.81,
+  "api_price_usd": 0.03,
+  "creative_idea_en": "I am building a multi-brand marketing media factory that turns structured product briefs into clean studio visuals for social media carousels and short video keyframes. I chose 10 everyday consumer product scenes without text or people so I can reuse the same asset set for layout composition and Homework 3 batch scaling.",
+  "gen_times_s": [
+    5.7542,
+    1.9386,
+    1.8856,
+    1.877,
+    2.0014,
+    1.9283,
+    1.9313,
+    1.9541,
+    2.0083,
+    1.8935
+  ],
+  "cost_summary": {
+    "count": 10,
+    "median_gen_s": 1.9349500000000002,
+    "fixed_cost_usd": 0.04023000000000001,
+    "marginal_cost_usd": 0.00043536375000000006,
+    "projected_per_asset_usd": {
+      "10": 0.00445836375,
+      "100": 0.0008376637500000001,
+      "1000": 0.00047559375000000005
+    },
+    "breakeven_assets": 2
+  },
+  "grid_path": "01-serverless-gpus/hw1-results/grid-10-assets.png",
+  "assets": [
+    {
+      "id": 1,
+      "slug": "ceramic-mug",
+      "title": "Taza cerámica artesanal",
+      "seed": 101,
+      "out_path": "01_ceramic-mug.png",
+      "gen_s": 5.7542,
+      "bytes": 287847,
+      "sha256": "35d550c4dd21aa37aae82fa51fb856277e32ff3971ede63f94493b0f7f17df51"
+    },
+    {
+      "id": 2,
+      "slug": "running-sneaker",
+      "title": "Zapatilla deportiva minimalista",
+      "seed": 102,
+      "out_path": "02_running-sneaker.png",
+      "gen_s": 1.9386,
+      "bytes": 314071,
+      "sha256": "3ea31c1aa60c30766a97c95f85ba4e78b5c3fc7e89bd59f372b05e07b2160945"
+    },
+    {
+      "id": 3,
+      "slug": "desk-lamp",
+      "title": "Lámpara de escritorio",
+      "seed": 103,
+      "out_path": "03_desk-lamp.png",
+      "gen_s": 1.8856,
+      "bytes": 225004,
+      "sha256": "dc8471a179372fe3937546581d3ccf048ae8a797dedd40212bafc836c1a35182"
+    },
+    {
+      "id": 4,
+      "slug": "urban-bicycle",
+      "title": "Bicicleta urbana",
+      "seed": 104,
+      "out_path": "04_urban-bicycle.png",
+      "gen_s": 1.877,
+      "bytes": 255415,
+      "sha256": "db3dc295ea8001c59cd63ab396994320b9d366511accb54eb752734e4a54621d"
+    },
+    {
+      "id": 5,
+      "slug": "waterproof-backpack",
+      "title": "Mochila impermeable",
+      "seed": 105,
+      "out_path": "05_waterproof-backpack.png",
+      "gen_s": 2.0014,
+      "bytes": 316666,
+      "sha256": "75ac3835d9d5e3b0c19be8814443e597d9453cf8e74bc00b9377aeed78676b4c"
+    },
+    {
+      "id": 6,
+      "slug": "hardcover-notebook",
+      "title": "Cuaderno de tapa dura",
+      "seed": 106,
+      "out_path": "06_hardcover-notebook.png",
+      "gen_s": 1.9283,
+      "bytes": 523839,
+      "sha256": "c4c21fa01938b5106580d91cf10be8aad8dd3750a16a93660a16898a8ea841be"
+    },
+    {
+      "id": 7,
+      "slug": "steel-thermos",
+      "title": "Termo de acero inoxidable",
+      "seed": 107,
+      "out_path": "07_steel-thermos.png",
+      "gen_s": 1.9313,
+      "bytes": 264407,
+      "sha256": "5c715b7261b59f70147e9ab29ed39011572bbc980f70309024d0577dce59bcc2"
+    },
+    {
+      "id": 8,
+      "slug": "acetate-sunglasses",
+      "title": "Gafas de sol de acetato",
+      "seed": 108,
+      "out_path": "08_acetate-sunglasses.png",
+      "gen_s": 1.9541,
+      "bytes": 334822,
+      "sha256": "ee164f2d836db9a37ddaed7242db0a9d967c0c8ff2c5a0b19c2e583398980b42"
+    },
+    {
+      "id": 9,
+      "slug": "ceramic-planter",
+      "title": "Maceta cerámica con planta",
+      "seed": 109,
+      "out_path": "09_ceramic-planter.png",
+      "gen_s": 2.0083,
+      "bytes": 326100,
+      "sha256": "70b4c0c8a9ff41c39327a82f8084d8e02e2aeb4b5ff32de73e7a5f137a7de6a2"
+    },
+    {
+      "id": 10,
+      "slug": "wireless-headphones",
+      "title": "Auriculares inalámbricos",
+      "seed": 110,
+      "out_path": "10_wireless-headphones.png",
+      "gen_s": 1.8935,
+      "bytes": 277141,
+      "sha256": "1247b3cb43f312eebfd880d79353000b26664452cf833153873ade109376e2cb"
+    }
+  ]
+}

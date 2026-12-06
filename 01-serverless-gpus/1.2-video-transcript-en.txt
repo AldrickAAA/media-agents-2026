@@ -1,0 +1,335 @@
+[00:02] Hello. My name is Mikhail, and we start
+[00:05] with a second lesson
+[00:07] about first media generation in a few
+[00:09] minutes. For this we need some GPU, of
+[00:12] course, and some idea.
+[00:14] So, as idea, let's think about Christmas
+[00:17] because it's coming and let's say we
+[00:19] need to generate some nice images for
+[00:22] greeting cards for kids.
+[00:25] And here the example of what we can
+[00:27] generate
+[00:29] for the the Christmas
+[00:32] night night sky with the stars and the
+[00:35] telescope.
+[00:36] And also don't forget to remove all
+[00:41] running resources at the end of the
+[00:43] lesson to prevent bills.
+[00:45] So,
+[00:47] you have two options how to run these
+[00:50] examples.
+[00:51] One option is the Jupiter
+[00:54] lab Jupiter Notebooks on your laptop and
+[00:58] one endpoint with Sana model
+[01:01] that you can run in Nebius
+[01:04] serverless
+[01:06] service
+[01:07] or you can use Jupiter lab on GPU
+[01:11] running on GPU D lab
+[01:13] also in Nebius serverless. So, choose
+[01:17] any option. Actually, the results and
+[01:20] the structure of both notebooks are the
+[01:23] same.
+[01:24] To continue with
+[01:26] lesson two, we'll navigate to the code
+[01:29] directory under the first module and
+[01:32] find Notebook and B first generation
+[01:35] local. This is our notebook.
+[01:37] For dependencies,
+[01:39] you can go to the model Readme
+[01:42] and find the setup section that will
+[01:45] guide you how to
+[01:48] create the dependency the the working
+[01:50] environment using UV package manager
+[01:53] that will install all dependencies that
+[01:56] need for you.
+[01:57] So, after installation, go to the local
+[02:02] notebook and
+[02:04] let's see what's going on here.
+[02:07] Before like we run the all examples, we
+[02:09] need to connect to endpoint. So what is
+[02:11] endpoint and how to create it in the few
+[02:14] clicks?
+[02:15] During this course, we'll use
+[02:18] Serverless AI. is a service in
+[02:21] Nimbus that simplify way how you can
+[02:24] start with
+[02:26] GPUs, use GPUs for different purposes
+[02:29] and on different in different different
+[02:31] projects.
+[02:32] And here we'll use the
+[02:35] we'll start with endpoints.
+[02:37] The easiest way to start with endpoints
+[02:39] actually is to use to create this
+[02:40] endpoint through templates. The
+[02:42] templates is just preconfigured
+[02:44] creation forms where you can just in a
+[02:47] couple clicks you can create the new
+[02:49] endpoint.
+[02:50] So for example, here we found the
+[02:55] 1.6 billion
+[02:57] template. It's already half the all
+[03:01] required configuration.
+[03:03] What we need to do here is to enable
+[03:05] token authentication.
+[03:07] And you can create or select one. I
+[03:10] already have it. You can create the new
+[03:12] one for yourself.
+[03:14] And
+[03:15] keep this token and you can reuse this
+[03:17] token
+[03:18] for all other endpoints that you'll
+[03:20] create during the course if needed.
+[03:23] Then we select the GPUs that we need.
+[03:27] The most cheapest one is to use the the
+[03:30] preemptibles and
+[03:33] H100 or L4TS will be sufficient. You can
+[03:37] play with other
+[03:39] GPUs. It's up to you. We'll start can
+[03:41] continue with H100 as the base one.
+[03:44] And also therefore preemptibles, we need
+[03:47] to set the max price. We'll
+[03:51] here we'll just select follow spot
+[03:52] pricing. We'll explain later how it
+[03:54] works and how it can be optimized. But
+[03:57] now we just select the follow
+[03:59] spot price.
+[04:00] And actually that's it. We can start
+[04:04] click create endpoint.
+[04:06] And it will take couple of minutes to
+[04:08] run the endpoint. And so you'll see the
+[04:11] provisioning and one while it's running
+[04:14] we can go inside
+[04:16] and the copy public endpoint this one
+[04:19] the second one
+[04:21] or like it's better to click it here. So
+[04:23] here's the endpoint that we can use
+[04:27] to reach the Sana model.
+[04:29] So we copy it and we'll reuse it in our
+[04:34] notebook. If everything's fine and you
+[04:36] run it for example the second time as me
+[04:38] you'll see that endpoint is configured.
+[04:40] If not you'll see the prompt
+[04:44] field where you can put your
+[04:48] endpoint token that you created
+[04:51] and endpoint
+[04:53] URL.
+[04:55] The alternative way to do it and the
+[04:58] easiest way in my opinion is to use this
+[05:00] dot env example. This is the the
+[05:04] template you can just
+[05:07] create the example create a copy of this
+[05:09] file
+[05:11] save it as env dot env.
+[05:14] So
+[05:15] like this and put here the
+[05:19] base URL
+[05:21] and the your endpoint token.
+[05:24] If you just started
+[05:26] your endpoint with the Sana model it may
+[05:28] take couple of minutes to start.
+[05:30] So this is just helper function that
+[05:34] track the readiness of the model. So
+[05:37] when when it's ready to serve you'll see
+[05:40] this message.
+[05:42] So let's start with to having fun
+[05:45] and start with generating an image.
+[05:47] What we'll do here? So here we'll just
+[05:49] send one post request to
+[05:53] V1 image generation method.
+[05:56] And
+[05:57] we'll send our prompt
+[06:00] draft prompt to Sana model and also it
+[06:04] uses the uh
+[06:05] our authorization uh token that we saved
+[06:08] to a .env file or passed before.
+[06:11] Um and uh
+[06:13] so the model give us the result back,
+[06:15] the generated image.
+[06:17] So as a prompt we'll have this two
+[06:19] lines. So a story illustration of a
+[06:22] brass telescope glowing on the snow
+[06:25] under a starry night sky. A small
+[06:28] decorated tree and wrapped presents,
+[06:30] warm color, no people, no text. So this
+[06:33] is our uh prompt.
+[06:36] So this is our result.
+[06:38] Night sky, the brass telescope,
+[06:41] Christmas tree. So so far looks perfect.
+[06:44] So so far so good, right? But let's go
+[06:47] deeper.
+[06:48] And uh to to continue to play with all
+[06:51] this image generation, wrap this request
+[06:54] and processing for uh responses in the
+[06:58] simple image generator that uh
+[07:01] do the most of the work for us and also
+[07:04] have uh has some
+[07:07] uh helpers so it can track some uh
+[07:10] metrics. It can uh do all the image
+[07:13] generation for our Sana model.
+[07:16] It can uh save the model that we uh
+[07:20] uh get back, so we can uh check it
+[07:24] later. So it's just the wrapper with a
+[07:27] lot of helpers. So let's run this one.
+[07:31] And uh we get slightly different image,
+[07:35] but uh pretty the same.
+[07:38] So the question is why these two images
+[07:41] are different
+[07:42] and how to make sure that
+[07:44] every time we when we need to generate
+[07:47] the image we'll get the same result.
+[07:50] In this cell
+[07:51] we have the some additional helper code
+[07:55] that help us to track all these metrics.
+[07:57] And uh for this we just uh
+[08:01] create the separate folder for this
+[08:03] specific run
+[08:05] and create the uh metric metrics object
+[08:08] that uh will help us to collect all
+[08:11] important information and save it to a
+[08:14] JSON file so we can read it later. So
+[08:17] let's run it again
+[08:19] uh
+[08:20] the this cell and see what's going on.
+[08:22] We see that we generate three images.
+[08:25] Each image takes 1.2 seconds
+[08:28] and we see that the hash is calculated
+[08:31] for these images are identical.
+[08:34] What can
+[08:35] actually change the
+[08:38] the images? We already know that it can
+[08:40] be prompt. If we change the prompt to
+[08:43] something
+[08:44] different, for example, let's ask not
+[08:47] for telescope but for for
+[08:50] a teddy bear
+[08:53] and run it
+[08:54] and we get the bear.
+[08:56] But we want the telescope.
+[08:58] So the one interesting factor that
+[09:00] affected uh
+[09:02] behind the prompt is seed.
+[09:05] Now let's remove the seed and surpass
+[09:09] the seed as none.
+[09:11] It means that generator will use some
+[09:14] random seed every time we run this cell
+[09:17] and show us different results. And so
+[09:20] let's just generate two images and
+[09:24] with the random seeds. So the random
+[09:26] seed is
+[09:28] the parameter that affects the how
+[09:30] visuals will look like
+[09:32] and it means that we need to set them
+[09:35] to fix them to make them
+[09:38] make result consistent.
+[09:41] Let's continue playing with seeds and
+[09:43] prompts. Let's add the character and two
+[09:46] scenes scenes. For a character we are
+[09:48] going to draw the small red fox with a
+[09:51] white chest, round brass spectacles, and
+[09:55] a green knitted scarf
+[09:56] with a
+[09:57] brass telescope. And two scene for the
+[10:00] for it it's one is the the fox is
+[10:04] sitting under the starry night
+[10:07] sky and the second is on a beach.
+[10:10] Uh so we prepared this
+[10:13] generation wrapper and we'll first run
+[10:18] two images with a snow scene with two
+[10:21] different seeds.
+[10:23] So we see that images are pretty
+[10:26] different.
+[10:28] And let's change it to
+[10:30] 10.
+[10:32] So again we see the different
+[10:35] different images as expected. And let's
+[10:38] keep the same character
+[10:40] but
+[10:42] show it on the
+[10:44] snow and the beach
+[10:47] scenes. So
+[10:50] as you can see that
+[10:52] we can easily
+[10:56] mix mix characters and scene together in
+[10:58] one prompt and pass them as the
+[11:02] parameter
+[11:03] for our generate image function and
+[11:06] control the behavior with the
+[11:09] seed
+[11:11] seed parameter. So two two main ways how
+[11:14] we can modify image and control what
+[11:18] what's going on and what what can be
+[11:20] generated.
+[11:21] Just to give you some inspiration, a few
+[11:23] more examples what can be generated.
+[11:25] So first let's generate some cat. Yes,
+[11:29] here
+[11:30] he's our space space cat.
+[11:34] That pretty cool. What else we can
+[11:37] generate? We can generate different
+[11:38] products, no characters, no cartoons,
+[11:41] but real products. It's more difficult
+[11:44] with
+[11:45] open source models, but still it's
+[11:47] possible. So he's our
+[11:50] made cream colored reusable coffee mug
+[11:53] with a cylindrical body
+[11:55] and large orange C-shaped handle.
+[11:58] So we can do this and like try to
+[12:01] generate some funny stuff. And of course
+[12:04] we want to generate some Christmas cards
+[12:06] for greetings.
+[12:08] Our dragon
+[12:10] can be really
+[12:12] Christmas in the Christmas style.
+[12:15] So, this is few approaches how you can
+[12:19] form the play play with the simple
+[12:21] prompts and control through seeds.
+[12:24] And now [snorts] you can practice with
+[12:26] something else.
+[12:28] You can come up with some idea. So, you
+[12:31] can take this one as the
+[12:34] template.
+[12:36] Add your title for your project or your
+[12:38] idea. So, for me it will be that
+[12:41] greetings card factory. I want to have a
+[12:44] small red fox on the wise chest. So, the
+[12:46] same fox as we generated
+[12:48] above.
+[12:50] My style and three scenes.
+[12:53] So, I want to generate all them at once.
+[13:02] And also
+[13:04] the I can wrap it as the in this
+[13:08] card that I can share in social media.
+[13:12] So, about my project. So, the idea of
+[13:14] this
+[13:15] lesson actually is to show you how easy
+[13:18] it to create
+[13:20] the endpoint in Serverless AI just in
+[13:23] few clicks with a few basic setup
+[13:26] from the
+[13:27] templates that's four endpoints.
+[13:29] And then how to play with a simple
+[13:31] prompt that can help you to generate
+[13:34] pretty nice images for different
+[13:36] purposes.
+[13:38] So, we suggest you to start with this.
+[13:41] Start simple.
+[13:42] And next lessons and next modules we'll
+[13:44] have more
+[13:46] technical and more details. But we start
+[13:49] with simple and fun. So, please take
+[13:51] your time, play with it. And when you
+[13:54] complete
+[13:56] just remember remove all running
+[13:59] resources in the
+[14:01] Serverless and to not overpay for it.
+[14:05] You can just stop it.
+[14:07] Stop endpoint and then
+[14:10] when you stop endpoint the
+[14:13] it stop billing and you don't pay uh
+[14:15] nothing and then you can restart it
+[14:17] again. And this is how you can easily
+[14:20] turn on and turn off just in one click
+[14:22] or if you don't need it anymore you can
+[14:24] just delete it.
