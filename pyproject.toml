@@ -8,10 +8,13 @@ dependencies = [
     "pydantic>=2.7,<3",
     "pyyaml>=6.0,<7",
     "requests>=2.31,<3",
-    "openai>=1.40,<3",
+    "openai>=3.31,<4",
     "pillow>=13,<15",
     "boto3>=1.35,<2",
     "python-dotenv>=1.0,<2",
+    "pydantic-ai-slim[mcp,openai]>=2.70,<3",
+    "mcp>=2,<3",
+    "nebius-serverless>=0.2.1,<0.3",
 ]
 
 [project.optional-dependencies]

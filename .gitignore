@@ -17,6 +17,7 @@ credentials*.json
 # Ejecuciones locales, salidas pesadas y pesos
 runs/
 outputs/
+02-media-agent/out/
 *.pkl
 *.bin
 

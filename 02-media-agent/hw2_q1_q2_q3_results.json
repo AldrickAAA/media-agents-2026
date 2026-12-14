@@ -1,0 +1,43 @@
+{
+  "idea": "Leo's birthday card. Leo, 9, wished for a red bicycle. Show the bicycle with a big bow on its handlebars, on a green lawn on a sunny morning, with balloons tied to a fence behind it, in a whimsical children's-book style. No people, no faces, no text, no logos.",
+  "q1_tool_calls_count": 3,
+  "q1_tool_calls": [
+    "start_endpoint",
+    "generate_image",
+    "stop_endpoint"
+  ],
+  "q1_images_count": 1,
+  "q2_tool_calls_count": 2,
+  "q2_tool_calls": [
+    "generate_keyframe_options",
+    "generate_keyframe_options"
+  ],
+  "q2_options_count": 4,
+  "q2_output_files": [
+    "image-0.png",
+    "image-1.png",
+    "image-2.png",
+    "image-3.png"
+  ],
+  "q3_job_runs": [
+    {
+      "job_name": "images-20261214-230621",
+      "seconds": 260.41,
+      "num_images": 4,
+      "job_cost_usd": 0.149734,
+      "cost_per_image_usd": 0.037433,
+      "metrics": {
+        "kind": "images",
+        "started_at": "2026-12-14T22:09:25.448402+00:00",
+        "finished_at": "2026-12-14T22:10:27.799251+00:00",
+        "load_s": 52.6,
+        "latency_s": [
+          5.7,
+          0.6,
+          0.6,
+          0.6
+        ]
+      }
+    }
+  ]
+}
