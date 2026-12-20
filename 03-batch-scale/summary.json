@@ -1,0 +1,51 @@
+{
+  "accepted_illustrations": 85,
+  "actual_wall_min": 35.83,
+  "completed_before_interruption": [
+    "k01",
+    "k02",
+    "k03",
+    "k04",
+    "k05",
+    "k06",
+    "k07",
+    "k08"
+  ],
+  "completed_records": 200,
+  "generated_on_resume": [
+    "k09",
+    "k10",
+    "k11",
+    "k12",
+    "k13",
+    "k14",
+    "k15",
+    "k16",
+    "k17",
+    "k18",
+    "k19",
+    "k20",
+    "k21",
+    "k22",
+    "k23",
+    "k24",
+    "k25"
+  ],
+  "job_ids": [
+    "aijob-e00n1g90rxr55qfxmv",
+    "aijob-e00v282707zzf5x09j",
+    "aijob-e00nyw1qmjhex7n5ph",
+    "aijob-e00pdm121v8st8f1yd",
+    "aijob-e00wqfrfk62zrqxrff",
+    "aijob-e00kp1kb4348b6geyd",
+    "aijob-e00b5aw190vezkqfc1",
+    "aijob-e00sa8zfj2bjjeq975",
+    "aijob-e00jjb6frhtht0434m"
+  ],
+  "outcome": "completed",
+  "peak_parallel_jobs": 4,
+  "records": 200,
+  "regenerated_count": 0,
+  "reviewed_illustrations": 200,
+  "total_cost_usd": 2.3389
+}
